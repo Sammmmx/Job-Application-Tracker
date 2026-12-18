@@ -19,7 +19,13 @@ import (
 	"github.com/joho/godotenv"
 )
 
-
+func main() {
+	// All the work happens in run() so its deferred cleanup (closing the database)
+	// really executes. log.Fatal exits immediately and would skip it.
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
 
 func run() error {
 	_ = godotenv.Load() // optional: in production the real environment is used
